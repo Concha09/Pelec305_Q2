@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:
+                radial-gradient(circle at top left, #6a00ff 0%, #120018 40%),
+                linear-gradient(135deg, #0d0d0d, #1a001f);
+            font-family: 'Segoe UI', sans-serif;
+            overflow:hidden;
+        }
+
+        /* floating glow circles */
+        body::before,
+        body::after{
+            content:'';
+            position:absolute;
+            width:300px;
+            height:300px;
+            border-radius:50%;
+            background:rgba(138,43,226,0.25);
+            filter:blur(90px);
+            z-index:0;
+        }
+
+        body::before{
+            top:-80px;
+            left:-80px;
+        }
+
+        body::after{
+            bottom:-80px;
+            right:-80px;
+        }
+
+        .container{
+            position:relative;
+            z-index:1;
+            width:400px;
+            padding:40px 35px;
+            border-radius:22px;
+
+            background:rgba(20,20,20,0.75);
+            backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            box-shadow:
+                0 0 25px rgba(138,43,226,0.35),
+                0 0 60px rgba(0,0,0,0.5);
+        }
+
+        .title{
+            text-align:center;
+            color:#d9b3ff;
+            font-size:32px;
+            margin-bottom:10px;
+            font-weight:700;
+            letter-spacing:1px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#9d8ca8;
+            margin-bottom:30px;
+            font-size:14px;
+        }
+
+        form p{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            color:#c9b3ff;
+            margin-bottom:6px;
+            font-size:14px;
+            font-weight:500;
+        }
+
+        input{
+            width:100%;
+            padding:11px 14px; /* slightly smaller */
+            border:none;
+            outline:none;
+
+            border-radius:12px;
+
+            background:#111;
+            color:white;
+
+            border:1px solid #3f2a52;
+
+            transition:0.3s;
+            font-size:14px;
+        }
+
+        input:focus{
+            border-color:#a855f7;
+
+            box-shadow:
+                0 0 10px rgba(168,85,247,0.5),
+                0 0 25px rgba(168,85,247,0.2);
+
+            transform:scale(1.01);
+        }
+
+        button{
+            width:100%;
+            margin-top:10px;
+            padding:13px;
+
+            border:none;
+            border-radius:14px;
+
+            background:linear-gradient(135deg, #7b2ff7, #b130ff);
+            color:white;
+
+            font-size:15px;
+            font-weight:bold;
+            letter-spacing:1px;
+
+            cursor:pointer;
+            transition:0.35s;
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+
+            box-shadow:
+                0 0 15px rgba(177,48,255,0.5),
+                0 0 35px rgba(123,47,247,0.4);
+        }
+
+        .errorlist{
+            list-style:none;
+            color:#ff6b9f;
+            font-size:12px;
+            margin-top:5px;
+        }
+
+        .footer{
+            text-align:center;
+            color:#777;
+            margin-top:20px;
+            font-size:12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="title">EVENT ACCESS</div>
+        <div class="subtitle">
+            Secure your spot in the experience
+        </div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                REGISTER NOW
+            </button>
+
+        </form>
+
+        <div class="footer">
+            danny event registration • 2026
+        </div>
+
+    </div>
+
+</body>
+</html>

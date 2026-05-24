@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Success</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+
+            font-family:'Segoe UI', sans-serif;
+
+            background:
+                radial-gradient(circle at top left, #6a00ff 0%, #120018 40%),
+                linear-gradient(135deg, #050505, #180020);
+        }
+
+        /* background glow */
+
+        body::before,
+        body::after{
+            content:'';
+            position:absolute;
+            width:350px;
+            height:350px;
+            border-radius:50%;
+            background:rgba(138,43,226,0.18);
+            filter:blur(100px);
+        }
+
+        body::before{
+            top:-100px;
+            left:-100px;
+        }
+
+        body::after{
+            bottom:-100px;
+            right:-100px;
+        }
+
+        /* butterflies */
+
+        .butterfly{
+            position:absolute;
+            font-size:28px;
+            color:#d6a8ff;
+
+            text-shadow:
+                0 0 8px #c77dff,
+                0 0 15px #9d4edd,
+                0 0 30px #7b2ff7;
+
+            animation: float 10s infinite ease-in-out;
+            opacity:0.8;
+        }
+
+        .b1{
+            top:10%;
+            left:12%;
+            animation-delay:0s;
+        }
+
+        .b2{
+            top:70%;
+            left:18%;
+            font-size:34px;
+            animation-delay:2s;
+        }
+
+        .b3{
+            top:18%;
+            right:15%;
+            animation-delay:4s;
+        }
+
+        .b4{
+            bottom:12%;
+            right:10%;
+            font-size:32px;
+            animation-delay:1s;
+        }
+
+        .b5{
+            top:50%;
+            right:25%;
+            animation-delay:3s;
+        }
+
+        @keyframes float{
+
+            0%{
+                transform:
+                    translateY(0px)
+                    translateX(0px)
+                    rotate(0deg);
+            }
+
+            25%{
+                transform:
+                    translateY(-20px)
+                    translateX(15px)
+                    rotate(8deg);
+            }
+
+            50%{
+                transform:
+                    translateY(15px)
+                    translateX(-10px)
+                    rotate(-8deg);
+            }
+
+            75%{
+                transform:
+                    translateY(-10px)
+                    translateX(12px)
+                    rotate(5deg);
+            }
+
+            100%{
+                transform:
+                    translateY(0px)
+                    translateX(0px)
+                    rotate(0deg);
+            }
+        }
+
+        /* card */
+
+        .success-box{
+            position:relative;
+            z-index:2;
+
+            width:430px;
+            padding:50px 35px;
+
+            text-align:center;
+
+            border-radius:24px;
+
+            background:rgba(18,18,18,0.78);
+
+            backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            box-shadow:
+                0 0 25px rgba(138,43,226,0.35),
+                0 0 60px rgba(0,0,0,0.5);
+        }
+
+        .check{
+            width:90px;
+            height:90px;
+
+            margin:auto;
+            margin-bottom:25px;
+
+            border-radius:50%;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            background:linear-gradient(135deg, #7b2ff7, #b130ff);
+
+            color:white;
+            font-size:40px;
+            font-weight:bold;
+
+            box-shadow:
+                0 0 20px rgba(177,48,255,0.5),
+                0 0 45px rgba(123,47,247,0.4);
+        }
+
+        h1{
+            color:#dfc3ff;
+            font-size:34px;
+            margin-bottom:12px;
+            letter-spacing:2px;
+        }
+
+        p{
+            color:#9f92ac;
+            font-size:15px;
+            margin-bottom:30px;
+        }
+
+        a{
+            display:inline-block;
+
+            padding:13px 28px;
+
+            border-radius:14px;
+
+            text-decoration:none;
+
+            background:linear-gradient(135deg, #7b2ff7, #b130ff);
+
+            color:white;
+
+            font-weight:600;
+            letter-spacing:1px;
+
+            transition:0.35s;
+        }
+
+        a:hover{
+            transform:translateY(-3px);
+
+            box-shadow:
+                0 0 15px rgba(177,48,255,0.5),
+                0 0 35px rgba(123,47,247,0.4);
+        }
+
+        .footer{
+            margin-top:25px;
+            color:#666;
+            font-size:12px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- butterflies -->
+
+    <div class="butterfly b1">🦋</div>
+    <div class="butterfly b2">🦋</div>
+    <div class="butterfly b3">🦋</div>
+    <div class="butterfly b4">🦋</div>
+    <div class="butterfly b5">🦋</div>
+
+    <!-- card -->
+
+    <div class="success-box">
+
+        <div class="check">
+            ✓
+        </div>
+
+        <h1>SUCCESS</h1>
+
+        <p>
+            Your event registration has been completed successfully.
+        </p>
+
+        <a href="/register/">
+            REGISTER AGAIN
+        </a>
+
+        <div class="footer">
+            danny event registration • 2026
+        </div>
+
+    </div>
+
+</body>
+</html>
